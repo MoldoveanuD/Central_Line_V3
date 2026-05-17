@@ -1,0 +1,35 @@
+# README: The Control Room (Settings Branch)
+Welcome to the bridge of the simulator. This branch builds a full-screen, high-contrast **Control Room Dashboard** directly into the interface. Instructors can now sabotage runs, students can skip the training wheels, and developers can test edge-case complications instantly—all while keeping the game a zero-dependency, single-file masterpiece.
+## 🎛️ The Command Deck: What You Control
+The settings overlay intercepts the game loop, giving you god-mode access to the following engine mechanics:
+### Active Parameters
+ * **Temporal Jump (level):** Instantly warp the state machine to any phase of the deployment. Skip the basics and jump straight to *Level 3 (Independent Mode)*, or rewind to *Level 1 (Guided)* to review landmarks.
+ * **The Competency Bar (l2PassTarget):** Tighten or loosen the screws on the evaluation phase. Dynamically adjust the exact number of correct items (out of 8) required to pass Level 2 and unlock autonomous clinical privileges.
+### 🗺️ Future Product Roadmap Items (Upcoming Features)
+The following mechanics are not yet active but are scheduled on the upcoming branch roadmap:
+ * **ROADMAP ITEM: Text Scroll Pacing (ms):** Speed up or slow down the narrative typography to match reading preferences.
+ * **ROADMAP ITEM: Permadeath Toggle:** Setting a hard limit on allowed mistakes before an automatic engine failure resets the room.
+ * **ROADMAP ITEM: Chaos Engine Seeding:** Adjusting the probability of encountering catastrophic, unprompted complications (like a massive air embolism) mid-procedure.
+## ⚡ The Architecture: Under the Hood
+To keep this a true "single-file app," we engineered an in-memory Single Page Application (SPA) router that completely avoids page reloads:
+```
+ [User Hits "Save & Apply"] 
+       │
+       ▼
+ [clearTimers()] ──────────────► Kills running typing timeouts (Stops "Zombie Timers")
+       │
+       ▼
+ [Flush UI Layer] ─────────────► Clears out current DOM nodes to guarantee a blank canvas
+       │
+       ▼
+ [Mutate Game State] ──────────► Parses form inputs into global integers (`level`, `l2PassTarget`)
+       │
+       ▼
+ [Hot-Reload Bootstrap] ───────► Re-runs `runL1()`, `runL2()`, or `runL3()` natively
+
+```
+## 🚀 How to Deploy & Test
+ 1. Checkout to this branch and open index.html in your browser.
+ 2. Hit the **⚙ Settings** button floating in the top-right corner at any point during a run.
+ 3. Crank up the difficulty threshold, hop directly to Level 3, and smash **Save & Apply Changes**.
+ 4. Watch the engine instantly reset the layout, purge memory leaks, and deploy your custom simulation on the fly.
